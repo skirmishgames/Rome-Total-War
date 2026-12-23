@@ -25,3 +25,6 @@ dt{font-weight:700;color:var(--red);margin-top:.7em}dd{margin:0}
 .guide{display:flex;gap:20px;align-items:flex-start;margin:1em 0}.guide>figure{flex:0 0 46%;margin:0}.guide>ol{flex:1;margin:0}.g-map-features>figure,.g-map-features-2>figure{flex-basis:56%}.g-board-guide{display:block}.g-board-guide>ol{margin-top:1em;columns:2}.g-board-guide li{break-inside:avoid}
 .ai{width:2.7em;height:auto;border-radius:4px;float:left;margin:0 .6em .2em 0}
 .g-abilities{display:block}.g-abilities>ol{margin-top:1em}
+.qb table.l td:last-child{text-align:left;font-weight:400}.qb table.l td:first-child{font-weight:600;width:34%}.qb table.l i{font-weight:400;color:var(--mut)}
+.qb .fx th{background:none;color:inherit;padding:.2em .3em}.qb .fx td{text-align:left;font-weight:400;font-size:.95em}.qb .fx td:first-child{width:27%}.qb .fx .die svg{width:1.45em;height:1.45em}
+.nw{white-space:nowrap;color:inherit!important}

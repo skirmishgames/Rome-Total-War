@@ -5,6 +5,7 @@ An unofficial fan rulebook for *Total War: ROME - The Board Game*, for phones, t
 It uses the cards, dice, map and pieces from the original box. Battles take five steps, the rules are organized by phase, and every page has diagrams. This is playtest version 1.
 
 - `line-of-battle-rulebook.pdf` is the printable rulebook.
+- `quick-reference.pdf` is the one-page table sheet. It is built from the quick reference section.
 - `combat-test-sheet.pdf` is a four-page sheet for testing battles on their own.
 
 ## Working on it

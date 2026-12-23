@@ -1,0 +1,9 @@
+/* the one-page sheet, quick-reference.pdf */
+@import "common.css";
+:root{--panel:#fff;--ink:#2a221b;--mut:#5d5042;--red:#8f1d18;--redbg:#8f1d18;--gold:#a57b2a;--grn:#2f7040;--line:#d8ccb2}
+@page{size:11in 8.5in;margin:7mm 8mm;background:#fff}
+body{margin:0;font-family:"Source Sans 3",sans-serif;line-height:1.24;color:var(--ink)}
+.top{display:flex;align-items:baseline;gap:4mm;border-bottom:1.4pt solid var(--gold);padding-bottom:1mm;margin-bottom:2mm}.top b{font:700 15pt Cinzel,serif;color:var(--red)}.top i{margin-left:auto;font-style:normal;color:var(--mut)}
+.cols{columns:4;column-width:auto;column-gap:4mm}.qb{border-radius:0;padding:0;margin:0 0 1.9mm;background:none}.qb h3{margin:0 0 .6mm;font:700 1.08em Cinzel,serif;color:var(--red);border-bottom:.6pt solid var(--gold)}
+.qb table{margin:0}.qb td,.qb th{padding:.32mm .6mm}.qb p{margin:.4mm 0}.qb ol{margin:0;padding-left:3.6mm}.qb li{margin:0 0 .25mm}
+.qb table:not(.l):not(.fx) td:first-child{padding-right:2mm}.qb .fx th:first-child{width:25%}
