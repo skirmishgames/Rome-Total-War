@@ -1,0 +1,71 @@
+<section id="quick" data-t="Quick reference" data-g="Reference" data-i="tablet">
+<h1>Quick reference</h1>
+<div class="cols">
+<div class="qb"><h3>Round</h3><p>1 Initiative, 2 Agents, 3 Taxation, 4 Campaign, 5 Spending</p></div>
+<div class="qb"><h3>Dice, weakest to strongest</h3><table>{{dicerows}}</table></div>
+<div class="qb"><h3>Victory points</h3><table><tr><td>Collect 20 / 25 / 30 / 40 gold in Taxation</td><td>1 / 2 / 3 / 4</td></tr><tr><td>Total Victory (destroy an army of 4+ troop cards)</td><td>2</td></tr><tr><td>Land Victory (any other win)</td><td>1</td></tr><tr><td>Sink a whole navy of 2+ ships</td><td>1</td></tr><tr><td>Take a rival's home region</td><td>1 + value</td></tr><tr><td>Finish a development column</td><td>1</td></tr><tr><td>First time at 5, then 10, regions outside home</td><td>1, 1</td></tr><tr><td>Attack an ally</td><td>-1</td></tr></table></div>
+<div class="qb"><h3>Movement</h3><table><tr><td>Army</td><td>3</td></tr><tr><td>All-mounted army, agent</td><td>5</td></tr><tr><td>Navy, general alone</td><td>4</td></tr><tr><td>River or mountain border, no road (armies)</td><td>+1 cost</td></tr><tr><td>Road</td><td>3 regions for 1</td></tr><tr><td>Board or land (army and navy each)</td><td>1</td></tr><tr><td>Exchange troops (each army)</td><td>1</td></tr></table></div>
+<div class="qb"><h3>Battle</h3><ol><li>Deploy face down. Trees and mountains = rough positions from 1.</li><li>Reveal. 1 swap each, +1 per star of difference. Fewer stars go first.</li><li>Volley: skirmishers, artillery, bowmen.</li><li>Clash: facing battle cards.</li><li>Pursuit: free horse and chariots hit anyone. Unused foot and elephants hit the next position.</li></ol><p>0 or 1 battle cards left: destroyed.</p></div>
+<div class="qb"><h3>Independent region</h3><p>Value 1 {{die G}}{{die G}}, value 2 {{die Y}}{{die Y}}, value 3 {{die R}}{{die R}}, or the dice on the map. Survive and it's yours.</p><h3>City assault</h3><p>City: {{die R}} x value + 1, +1 barracks, +1 sheltering army. {{die Y}} instead with Siege Craft or for your own home region. You: foot at {{die G}} or their own best die if stronger (one step weaker against walls), artillery dice, general's top die. Do more damage than you take.</p></div>
+<div class="qb"><h3>Costs</h3><table><tr><td>Road, remove unrest</td><td>1</td></tr><tr><td>Market, barracks, walls, ship, agent, general</td><td>2</td></tr><tr><td>Ancient Wonder</td><td>6</td></tr><tr><td>Upkeep per 2 troop cards over 20</td><td>1</td></tr></table></div>
+<div class="qb"><h3>Army limits</h3><p>1 general, 2 to 6 battle cards, up to 2 skirmishers, up to 2 artillery. 4 armies, 2 navies of up to 5 ships.</p></div>
+</div>
+</section>
+<section id="events" data-t="Special Events" data-g="Reference" data-i="scroll">
+<h1>Special Events</h1><p class="lead">What the 55 Action Cards can do with their bottom half. Play one in the phase on its label, even during someone else's turn.</p>
+<table class="act"><tr><th>Event</th><th>Effect</th><th>Label and cards</th></tr>{{events}}</table>
+<p class="small">Pairs that cancel each other: Forced March and Difficult Travels, Beneficial Winds and Disruptive Storms, Expert Evasion and Catch Enemy. When an event picks a random general, give each target a number and roll the 12-sided die.</p>
+<h2>How often does each agent action come up?</h2><p>{{actioncounts}}</p>
+</section>
+<section id="troops" data-t="Troop finder" data-g="Reference" data-i="shield">
+<h1>Troop finder</h1><p class="lead">Every troop card in the core game: its dice, its ability and its price.</p>
+<div class="filters" data-noprint><input id="tq" type="search" placeholder="Search, for example horse or elephants" aria-label="Search troops"><select id="tf" aria-label="Faction"><option value="">All factions</option><option value="rome">Rome</option><option value="marian">Rome, Marian deck</option><option value="carthage">Carthage</option><option value="greece">Greece</option><option value="barbarians">Barbarian Tribes</option><option value="mercenaries">Mercenaries</option></select></div>
+{{troops}}
+</section>
+<section id="unplayed" data-t="Unplayed factions" data-g="Factions" data-i="map">
+<h1>Unplayed factions</h1><p class="lead">Optional rules that keep the whole map alive with two or three players.</p>
+<p>These are adapted from house rules by <b>zolobolo</b> on BoardGameGeek, who reports about two dozen two-player games with them.</p>
+<ul><li>Each unplayed faction puts its starting Army 1 in its capital. It has no gold, agents, ships, developments or turn of its own, and never builds.</li>
+<li>It does nothing until someone allies with it or attacks it. If a player takes one of its regions, its army marches to take it back at the end of that player's turn, moving as far as it can.</li>
+<li>Use the Treaty action to improve relations. An unplayed faction always says yes. It can have only one ally at a time.</li>
+<li>Its ally moves its armies during their own turn, and may carry them on their ships.</li>
+<li>In battle, the player on the enemy's left handles its cards, or its ally if it has one. With two players, its opponent's rival does. It heals, recovers and upgrades troops as normal.</li>
+<li>If it has no army at the end of a Spending phase, its next starting army appears in its capital, or in its highest value region if the capital is lost. When all four are used, it gets no more.</li>
+<li><b>Nobody scores VP from unplayed factions</b>, whether for battles, for home regions or for breaking an alliance with one.</li></ul>
+<p>If a player has to leave mid-game, their faction can become unplayed. Keep its regions, buildings and relationships. Remove everything else, then give it Army 1 in its capital.</p>
+</section>
+<section id="terms" data-t="Glossary" data-g="Reference" data-i="book">
+<h1>Glossary</h1>
+<dl><dt>Battle card</dt><dd>Any foot, horse, chariot or elephant card that isn't a skirmisher.</dd><dt>Support card</dt><dd>A skirmisher or artillery card.</dd><dt>Troop card</dt><dd>Any battle card or support card. Generals and ships aren't troop cards.</dd><dt>Capital</dt><dd>A faction's highest value home region: Roma, Carthago, Athenai or Cenabum.</dd><dt>Close, loose, flexible</dt><dd>How a unit fights. Shown by the second icon on its card. It matters only for abilities that name it.</dd><dt>Garrisoned</dt><dd>A home region, or a region with a barracks. It must be assaulted or besieged.</dd><dt>Good going, difficult terrain</dt><dd>The two sets of dice on a card. Difficult terrain dice are used only in rough positions.</dd><dt>Independent</dt><dd>A region with no garrison. It can be conquered with a defence roll, even if another player controls it.</dd><dt>Rough position</dt><dd>One of the first positions in a battle line, one for each tree or mountain in the region.</dd><dt>Reserve</dt><dd>Your unused troop cards. You buy from here, and destroyed cards return here.</dd><dt>Supply line</dt><dd>An unbroken chain of your or your ally's regions, and seas holding your navies, back to one of your home regions.</dd><dt>Unrest</dt><dd>One marker halves a region's gold. Two or more stop it.</dd><dt>Veteran</dt><dd>A better version of a troop card, earned by winning battles.</dd></dl>
+</section>
+<section id="changes" data-t="What's different" data-g="About" data-i="scroll">
+<h1>What's different from Rosetta</h1><p class="lead">Rosetta v3.4 is the community's rewrite of the published rules. This book starts there, then changes the parts players and reviewers struggled with most.</p>
+<p>In the rules, {{new}} marks a change. Fighting a battle is new from top to bottom.</p>
+<table class="act"><tr><th>Change</th><th>Why</th><th>Tested?</th></tr>
+<tr><td><b>Battles</b> use five steps with everyone lined up at once</td><td>Reviewers said battles made the game drag. Spears rarely met cavalry.</td><td>Simulated. Table play needed.</td></tr>
+<tr><td><b>City assaults</b> reward better foot</td><td>A cheap army used to storm a city as well as an elite one. Cheap armies are unchanged.</td><td>Simulated</td></tr>
+<tr><td><b>Upkeep</b> above 20 troop cards</td><td>Reviewers had more gold than they could use late in the game.</td><td>No</td></tr>
+<tr><td><b>Expansion VP</b> at 5 and 10 regions</td><td>Scoring starts slowly.</td><td>No</td></tr>
+<tr><td><b>Last round</b> fixed for each game length</td><td>So a game can't run on for hours.</td><td>No</td></tr>
+<tr><td><b>Red events</b> are off by default</td><td>Losing half an army to one card isn't fun, and you can't prepare for it.</td><td>The game's designer said the power cards could be optional</td></tr>
+<tr><td><b>Walls</b> let an army shelter</td><td>Walls were rarely worth building.</td><td>No</td></tr>
+<tr><td><b>Wonders</b> need fewer buildings first and come with free roads</td><td>They were hard to build and did little.</td><td>No</td></tr>
+<tr><td><b>Spying</b> gives an extra swap</td><td>It links agents to battles.</td><td>No</td></tr>
+<tr><td><b>Building limit</b> is 2 of each kind per round</td><td>Three limits became one.</td><td>No</td></tr>
+<tr><td><b>Retreats</b> only go to friendly ground</td><td>It removes chains of forced fights.</td><td>No</td></tr>
+<tr><td><b>Disbanding</b> is free, and you choose what to drop</td><td>Full armies couldn't be reorganised.</td><td>No</td></tr></table>
+<h2>What stayed the same</h2><p>The cards, dice, map, faction boards, agent actions apart from Spy, diplomacy, navies, economic scoring and four factions. You don't need to print or buy anything.</p>
+<h2>What the battle simulator found</h2>
+<table><tr><th>Full armies of equal cost</th><th>Rosetta</th><th>Line of Battle</th></tr><tr><td>Rounds of card play</td><td>7 to 9</td><td>4 to 5</td></tr><tr><td>Battles that end level</td><td>about 30%</td><td>about 6%</td></tr><tr><td>Battle cards lost per side</td><td>2.5</td><td>2.0</td></tr><tr><td>Gap between best and worst faction, open ground</td><td>45 points</td><td>32 points</td></tr><tr><td>The same on rough ground</td><td>63 points</td><td>21 points</td></tr></table>
+<p class="small">The gap is each faction's win rate minus its loss rate. Computer players used simple tactics. Generals' abilities and Rosetta's Reveals were left out, so treat this as a guide.</p>
+<h2>Questions we want answered</h2>
+<ul><li>How long does each battle take at your table, and does the swap feel like a real decision?</li><li>Do the round limits end games too early or too late?</li><li>Is upkeep noticeable, and does it hurt one faction more than the others?</li><li>Do more decisive battles make VP come too fast?</li><li>What should happen to a player who loses all their home regions? The published rules don't say.</li></ul>
+</section>
+<section id="about" data-t="About" data-g="About" data-i="laurel">
+<h1>About</h1><p>Line of Battle is an unofficial fan project. It isn't affiliated with or endorsed by CCC Games, Creative Assembly or SEGA. You need the original game to play.</p>
+<p>The game was designed by <b>Simon Hall</b> and published by CCC Games. These rules are written in our own words. The pictures of cards, boards and the map belong to their owners and appear here only to explain how to play. If you own the rights and want something changed, write to us.</p>
+<p><b>Built on</b> <i>Rosetta v3.4</i>, the community rules rewrite, and everyone who worked on it. <b>Ideas and criticism from</b> RobyGon, zolobolo, ColleyFlour, agodd_ and others on BoardGameGeek, The Players' Aid, and Zatu Games.</p>
+<p><b>Made by</b> <a href="https://boardgamegeek.com/profile/slyfoxbgg">Ivan</a> with Claude, Anthropic's AI model, which wrote and built most of it.</p>
+<p><b>Found a mistake or played a game?</b> Write to <a href="mailto:skirmishgames.app@gmail.com">skirmishgames.app@gmail.com</a>. Tell us the number of players, how long it took and what slowed you down.</p>
+<p class="small">Headings use Cinzel by Natanael Gama, under the SIL Open Font License.</p>
+</section>

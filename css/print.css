@@ -1,0 +1,26 @@
+@import "common.css";
+:root{--panel:#f3ead6;--ink:#2a221b;--mut:#6a5d4c;--red:#8f1d18;--redbg:#8f1d18;--gold:#a57b2a;--grn:#2f7040;--line:#d3c5a5}
+@page{size:Letter;margin:15mm 16mm 16mm;background:#fdfaf2;@bottom-left{content:string(ch);font:8.5pt "Source Sans 3";color:#6a5d4c}@bottom-right{content:counter(page);font:9pt "Source Sans 3";color:#6a5d4c}}
+@page cv{margin:0;background:#8f1d18;@bottom-left{content:""}@bottom-right{content:""}}
+body{font:10.8pt/1.4 "Source Sans 3",sans-serif;color:#2a221b;margin:0}a{color:#8f1d18;text-decoration:none}
+.cover{page:cv;height:279mm;text-align:center;color:#f7ecd2;padding-top:72mm;box-sizing:border-box}.cover h1{font-size:46pt;color:#f1d98a;margin:6mm 0}.cover p{font-size:16pt;margin:0 0 8mm}.cover .ci svg{width:44mm;height:44mm;color:#f1d98a}.cover .f{font-size:10pt;margin:62mm 30mm 0}.cover .v{color:#f1d98a}
+.toc{break-before:page}.toc>div{columns:2;column-gap:12mm}.toc h4{margin:4mm 0 1mm;color:#a57b2a;break-after:avoid}.toc a{display:block;padding:.8mm 0;border-bottom:.4pt dotted #a57b2a}.toc a:after{content:target-counter(attr(href),page);float:right}
+section{break-before:page}section h1{string-set:ch content()}h1{font-size:23pt;margin:0 0 3mm}h2{font-size:14pt;margin:5mm 0 2mm;border-bottom:1.2pt solid #a57b2a;padding-bottom:1mm;break-after:avoid}h3{color:#8f1d18;margin:3.5mm 0 1mm;break-after:avoid}p{margin:0 0 2mm}ul,ol{margin:0 0 2mm;padding-left:5mm}li{margin-bottom:.8mm}
+#start{break-before:page}#terms,#conquer{break-before:auto}
+.fig,.vs,.army,.bld,.typ,.sum,.rnd,.vps>div,.note,.tip,tr,.flow li,.ws,.gw{break-inside:avoid}.fig{margin:3mm 0}.fig svg{max-width:128mm}.cards,[data-noprint]{display:none}.ic{width:1.2em;height:1.2em}
+td,th{padding:1mm 1.6mm;font-size:9.9pt}table.tr td,table.act td{font-size:9.4pt}
+.ws{display:table;width:100%;margin-bottom:3mm}.ws>figure{display:table-cell;width:82mm;vertical-align:middle}.ws>div{display:table-cell;padding-left:5mm;vertical-align:middle}.ws h2{border:0;margin:0 0 1mm}
+.flow li{display:table;width:100%;padding-bottom:7mm}.flow .q{display:table-cell;width:42%;vertical-align:middle}.flow .a{display:table-cell}.flow .n{bottom:1mm}
+#quick{font-size:9.8pt}#quick .cols{column-width:auto;column-count:2}#quick .qb{margin-bottom:3mm;padding:2mm 3mm}.new{font-size:7pt}
+/* compact layout */
+body{font-size:10.2pt;line-height:1.35}@page{margin:13mm 15mm 14mm}td,th{padding:.75mm 1.4mm;font-size:9.5pt}table.tr td,table.act td{font-size:9pt;padding:.55mm 1.3mm}table{margin:1.5mm 0 2.5mm}
+#agents,#tax,#spend,#navies,#cities,#terms,#about,#events{break-before:auto}#agents,#tax,#spend,#navies,#cities,#terms,#about,#events{margin-top:8mm}section h1{break-after:avoid}.lead{break-after:avoid;margin-bottom:2mm}
+.fig svg{max-width:112mm;margin:0 auto}.fig{text-align:center;padding:1.5mm}#rome .fig svg,#carthage .fig svg,#greece .fig svg,#barbarians .fig svg{max-width:104mm}
+.ws>figure{width:70mm}.ws{margin-bottom:1.5mm}.note,.tip{padding:1.8mm 3mm;margin:2mm 0}h2{margin:4mm 0 1.5mm}dl{columns:2;column-gap:8mm}dt{break-after:avoid;margin-top:1.5mm}dd{break-inside:avoid}
+table.tr td:first-child br,table.act td:first-child br{display:none}table.tr td:first-child span{display:inline}
+.ph{padding:0}.ph img{max-width:none}.guide{display:table;width:100%;break-inside:avoid}.guide>figure{display:table-cell;width:62mm;vertical-align:top}.guide>ol{display:table-cell;padding-left:5mm;vertical-align:top}.g-map-features>figure,.g-map-features-2>figure{width:98mm}.g-map-features-2>figure{width:80mm}.g-card-action>figure,.g-card-general>figure{width:50mm}.g-board-guide,.g-board-guide>figure,.g-board-guide>ol{display:block;width:auto;padding:0}
+.ph.p-move-terrain,.ph.p-move-road,.ph.p-sea,.ph.p-market{width:104mm;margin-left:auto;margin-right:auto;text-align:left}.ph.p-home-rome,.ph.p-home-greece{width:78mm;margin:2mm auto}.ph.p-home-carthage,.ph.p-home-barbarians{width:104mm;margin:2mm auto}.p-board-rome,.p-board-carthage,.p-board-greece,.p-board-barbarians{display:none}.ph.p-setup{width:140mm;margin:2mm auto}.ph.p-events{width:120mm;margin:2mm auto}.ws>figure{width:62mm}.ai{width:8mm}figcaption{padding:1.2mm 2mm;font-size:9pt}
+.fig svg{display:inline-block}.ph,.ph figcaption{text-align:left}table.tr td:first-child span,table.act td:first-child span{margin-left:1.5mm}#events{break-before:page;margin-top:0}
+.g-card-troop>figure{width:46mm}.g-card-general>figure,.g-card-action>figure{width:40mm}.g-map-features>figure{width:92mm}.guide{margin:2mm 0}
+.ph.p-market,.ph.p-move-terrain,.ph.p-move-road,.ph.p-sea{width:84mm}.ph.p-home-rome,.ph.p-home-greece{width:62mm}.ph.p-home-carthage,.ph.p-home-barbarians{width:80mm}.ph.p-setup{width:124mm}.ph.p-events{width:104mm}
+table.act .ai{width:6.5mm;margin:0 1.5mm 0 0}.g-board-guide>figure{width:140mm;margin:0 auto}
