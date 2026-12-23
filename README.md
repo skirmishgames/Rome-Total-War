@@ -26,7 +26,7 @@ python3 test/smoke.py
 
 Game design by Simon Hall, published by CCC Games. Built on Rosetta v3.4, the community rules rewrite. Unplayed faction rules adapted from zolobolo on BoardGameGeek. Made by [Ivan](https://boardgamegeek.com/profile/slyfoxbgg) with Claude.
 
-This project isn't affiliated with or endorsed by CCC Games, Creative Assembly or SEGA. You need the original game to play. The rules are written in our own words. `assets/img` holds cropped pictures of the cards, boards, map and pieces, used as rules examples and page art. That artwork belongs to its owners, and no licence is granted for it. If you own the rights and want something changed, write to skirmishgames.app@gmail.com.
+This project isn't affiliated with or endorsed by CCC Games, Creative Assembly or SEGA. You need the original game to play. The rules are written in our own words. `assets/img` holds cropped pictures of the cards, boards, map and pieces, used as rules examples and page art. `assets/video` holds the battle video, which shows the same cards. That artwork belongs to its owners, and no licence is granted for it. If you own the rights and want something changed, write to skirmishgames.app@gmail.com.
 
 `python3 tools/images.py <scan folder> <component folder>` rebuilds those pictures from scans that aren't in this repository.
 

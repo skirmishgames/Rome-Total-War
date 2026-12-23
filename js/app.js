@@ -40,3 +40,5 @@ d.addEventListener('click',function(e){if(!e.target.closest('.search'))res.hidde
 var tq=$('#tq'),tf=$('#tf');if(tq){var tr=$$('#tt tr[data-f]');var f=function(){var v=tq.value.trim().toLowerCase();tr.forEach(function(r){r.hidden=!!(tf.value&&r.dataset.f!==tf.value)||(v&&r.textContent.toLowerCase().indexOf(v)<0)})};tq.oninput=tf.onchange=f}
 show();
 })();
+// leaving a page stops its video
+addEventListener('hashchange',()=>document.querySelectorAll('video').forEach(v=>v.pause()));
