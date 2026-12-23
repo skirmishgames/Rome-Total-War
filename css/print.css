@@ -27,3 +27,4 @@ table.act .ai{width:6.5mm;margin:0 1.5mm 0 0}.g-board-guide>figure{width:140mm;m
 .ph[class*="p-"]{margin:2mm auto}.p-initiative,.p-agent-move,.p-tax-unrest,.p-supply,.p-intercept,.p-avoid{width:80mm}.p-conquer,.p-assault{width:84mm}.p-sea-battle{width:92mm}.p-diplomacy,.p-pieces,.p-dice,.p-sym-type,.p-sym-fight{width:88mm}.p-army,.p-deploy,.p-cards-rome,.p-cards-carthage,.p-cards-greece,.p-cards-barbarians,.p-cards-mercenaries{width:120mm}.p-special-cards{width:84mm}
 .g-abilities,.g-abilities>ol{display:block;width:auto;padding:0}.g-abilities>figure{display:block;width:100mm;margin:2mm auto}
 .ph.p-intercept{width:64mm}.ph.p-supply{width:60mm}.ph.p-agent-move{width:66mm}.ph.p-sea-battle{width:84mm}.ph.p-conquer,.ph.p-assault{width:74mm}
+.cover{position:relative;padding-top:90mm}.cover .cv{position:absolute;left:0;top:0;width:216mm;height:77.4mm;border-bottom:1.5mm solid #c9a04a}.cover .ci svg{width:34mm;height:34mm}.cover .f{margin-top:50mm}

@@ -310,3 +310,27 @@ save(c,'special-cards')
 b=Image.open(f'{T}/../fbx-1.png').convert('RGB').crop((130,225,828,440)).resize((1200,370),Image.LANCZOS)
 for k,x in(('greece',420),('carthage',735),('barbarians',1025)): sprite(b,FM[k],x,235,150)
 save(b,'diplomacy')
+
+# ---- site art: page banners, the home page line-up and the link preview
+def art(k,n,y,h=330): return cardi(k,n).crop((254,y,761,y+h))
+R,CA,GK,BA,ME,MA='9493A8','4D59A6','EA42F1','79A620','F1E81E','0E7367'
+BN=dict(learn=(R,0,160),setup=(R,3,150),cards=(GK,0,170),initiative=(GK,7,190),agents=(CA,5,200),campaign=(R,5,140),spend=(R,40,350),region=(BA,20,160),battle=(CA,32,170),walk=(CA,3,145),cities=(R,44,400),rome=(R,7,215),carthage=(CA,35,185),greece=(GK,30,170),barbarians=(BA,4,290),mercenaries=(ME,33,190),unplayed=(BA,0,150),quick=(MA,0,160),events=(ME,52,330),troops=(GK,4,145),terms=(BA,3,170),changes=(ME,26,190),about=(BA,37,160))
+for n,(k,i,y) in BN.items(): save(art(k,i,y).resize((720,456),Image.LANCZOS),'bn-'+n,q=80)
+def mapart(b,n): save(sheet('A73750').crop(b).resize((720,456),Image.LANCZOS),'bn-'+n,q=80)
+mapart((4200,2650,6100,3853),'map');mapart((6000,2650,7900,3853),'tax')
+z=Image.open(U+'/Assets/Components (Setup)/Cardbacks/Cardback - Ship.png').convert('RGB');w=z.width-80;save(z.crop((40,z.height//2-w*456//1440,40+w,z.height//2+w*456//1440)).resize((720,456),Image.LANCZOS),'bn-navies',q=80)
+def pair(L):
+    c=Image.new('RGB',(720,516))
+    for j,(k,n,y) in enumerate(L): c.paste(cardi(k,n).crop((254,y,761,y+750)).resize((360,516),Image.LANCZOS),(j*360,0))
+    return c
+HERO=dict(rome=[(R,0,150),(R,7,150)],carthage=[(CA,1,150),(CA,35,150)],greece=[(GK,30,150),(GK,0,145)],barbarians=[(BA,20,150),(BA,3,150)])
+for n,L in HERO.items(): save(pair(L),'hero-'+n,q=80);k,i,y=L[0];save(cardi(k,i).crop((254,y,761,y+620)),'one-'+n,q=80)
+import tempfile
+from fontTools.ttLib import TTFont
+def cinzel(n):
+    f=TTFont(os.path.dirname(os.path.dirname(OUT))+'/fonts/cinzel-latin-700-normal.woff2');f.flavor=None;p=tempfile.mktemp('.ttf');f.save(p);return ImageFont.truetype(p,n)
+c=Image.new('RGB',(1200,630),(74,15,12));d=ImageDraw.Draw(c)
+for j,L in enumerate(HERO.values()): c.paste(pair(L[:1]).crop((0,0,360,516)).resize((300,430),Image.LANCZOS),(j*300,0))
+save(c.crop((0,0,1200,430)),'cover',q=84);d.rectangle((0,430,1200,438),fill=(201,160,74))
+d.text((600,505),'Line of Battle',font=cinzel(74),fill=(243,220,160),anchor='mm');d.text((600,580),'A fan rulebook for Total War: ROME - The Board Game',font=font(32),fill=(240,228,205),anchor='mm')
+save(c,'og',q=84)
