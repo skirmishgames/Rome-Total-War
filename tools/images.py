@@ -221,14 +221,19 @@ sprite(im,FM['rome'],*P(3785,2690),82);sprite(im,FM['rome'],*P(3660,2250),82)
 piece(im,'army',*P(3960,1935),130);tag(d,*P(4470,3010),'Home region',30)
 save(im,'supply')
 # the buildings
-c,d=canvas(1200,300)
-for i,n in enumerate(('Market','Barracks','Road','Ancient Wonder')):
-    x=150+i*300
-    if i==0: cyl(d,x,165,62)
-    if i==1: arch(c,x,205,150)
-    if i==2: bar(d,(x-95,165),(x+95,95),40)
-    if i==3: pyr(d,x,195,85)
-    txt(d,x,255,n,38)
+def slab(d,x,y,r=80):
+    t=r*.42;k=r*.5;h=r*.32
+    a,b,c_,e=(x-r,y),(x-r+k,y-t*1.5),(x+r,y-t*1.5),(x+r-k,y)
+    d.polygon([a,b,c_,e],fill=GR[0],outline=INK,width=3);d.polygon([a,e,(e[0],e[1]+h),(a[0],a[1]+h)],fill=GR[1],outline=INK,width=3);d.polygon([e,c_,(c_[0],c_[1]+h),(e[0],e[1]+h)],fill=GR[2],outline=INK,width=3)
+c,d=canvas(1300,300)
+for i,n in enumerate(('Market','Barracks','Walls','Road','Ancient Wonder')):
+    x=125+i*255
+    if i==0: cyl(d,x,165,60)
+    if i==1: arch(c,x,200,145)
+    if i==2: slab(d,x,165)
+    if i==3: bar(d,(x-85,160),(x+85,100),38)
+    if i==4: pyr(d,x,192,82)
+    txt(d,x,255,n,34)
 save(c,'pieces')
 # army
 c,d=canvas(1200,560)
