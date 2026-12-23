@@ -19,29 +19,6 @@ def svg(w,h,b,alt,cls=''):
     return f'<figure class="fig {cls}"><svg viewBox="0 0 {w} {h}" role="img" aria-label="{alt}">{b}</svg></figure>'
 def T(x,y,t,s=12,a='middle',w=400,c=INK): return f'<text x="{x}" y="{y}" font-size="{s}" text-anchor="{a}" font-weight="{w}" fill="{c}">{t}</text>'
 W,H=96,58
-def pip(x,y,c,s): return f'<rect x="{x}" y="{y}" width="{s}" height="{s}" rx="2.4" fill="{DC[c]}" stroke="{INK}" stroke-width=".8"/>'
-def card(x,y,name,kind,d,side,st='',sup=None):
-    col={'r':'#a8322a','c':'#a8842e'}[side]; o=''
-    if sup:
-        sy=y+H-14 if side=='r' else y-13
-        o+=f'<rect x="{x+6}" y="{sy}" width="{W-12}" height="27" rx="4" fill="#efe6d0" stroke="{col}" stroke-width="1.2"/>'
-        ty=sy+(23 if side=='r' else 10); o+=T(x+12,ty,sup[0],9.6,'start')+''.join(pip(x+W-20-12*i,ty-8,c,9) for i,c in enumerate(sup[1]))
-    if st=='down': return o+f'<rect x="{x}" y="{y}" width="{W}" height="{H}" rx="5" fill="{col}"/><rect x="{x+5}" y="{y+5}" width="{W-10}" height="{H-10}" rx="3" fill="none" stroke="#f3e3b5"/><path d="M{x+W/2} {y+16}l5 9 10 2-7 7 2 10-10-5-10 5 2-10-7-7 10-2z" fill="#f3e3b5" opacity=".8"/>'
-    o2=f'<rect x="{x}" y="{y}" width="{W}" height="{H}" rx="5" fill="#fbf6ea" stroke="{col}" stroke-width="1.6"/><path d="M{x} {y+17}v-12a5 5 0 0 1 5-5h{W-10}a5 5 0 0 1 5 5v12z" fill="{col}"/>'+T(x+W/2,y+12.5,name,10.4,'middle',700,'#fff')+T(x+7,y+31,kind,9.6,'start',400,MUT)+''.join(pip(x+7+15*i,y+37,c,13) for i,c in enumerate(d))
-    o+=f'<g opacity="{.32 if st=="dead" else 1}">{o2}</g>'
-    if st=='w': o+=f'<g transform="translate({x+W-30},{y+22})"><rect width="25" height="31" rx="3" fill="#e9882c"/><text x="12.5" y="13" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">1/2</text><path d="M6 23h12m-4-4l4 4-4 4" stroke="#fff" stroke-width="1.7" fill="none"/></g>'
-    if st=='dead': o+=f'<path d="M{x+20} {y+10}L{x+W-20} {y+H-8}M{x+W-20} {y+10}L{x+20} {y+H-8}" stroke="{RED}" stroke-width="5"/>'
-    return o
-def lanebg(x,n,rough,h,y=0): return f'<rect x="{x}" y="{y}" width="{W+14}" height="{h}" rx="7" fill="{"#d9cdb8" if rough else "#dfe8cf"}"/>'
-def deploy():
-    b='';X=[4+(i%3)*118 for i in range(6)]
-    for i in range(6):
-        y=0 if i<3 else 214; x=X[i]; b+=lanebg(x,i+1,i<2,204,y)+T(x+55,y+15,f'{i+1}{" ROUGH" if i<2 else ""}',11,'middle',700,MUT)
-        if i<5: b+=card(x+7,y+(36 if i==2 else 26),'','','','c','down',('','') if i==2 else None)
-        else: b+=T(x+55,y+54,'open flank',12,'middle',700,'#55702f')+T(x+55,y+69,'nobody opposite',10.5,'middle',400,'#55702f')
-        b+=card(x+7,y+(112 if i==0 else 120),'','','','r','down',('','') if i==0 else None)
-    b+=T(364,58,'Defender',12,'start',700,GOLD)+T(364,72,'5 battle cards',11,'start')+T(364,150,'Attacker',12,'start',700,RED)+T(364,164,'6 battle cards',11,'start')
-    return svg(450,418,b,'Two battle lines of face-down cards. Positions 1 and 2 are rough. The attacker has one extra card in position 6 with nobody opposite.')
 def cost(x,y,t,c=INK): return f'<circle cx="{x}" cy="{y}" r="11.5" fill="{c}" stroke="#fff" stroke-width="1.5"/>'+T(x,y+4.5,t,13,'middle',700,'#fff')
 DEF=f'<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto"><path d="M0 0l10 5-10 5z" fill="{INK}"/></marker></defs>'
 WALK=[('Deploy','<p>Both sides have placed three battle cards. Rome\'s Velites stand behind the Italian Infantry. Carthage\'s Slingers stand behind the Libyan Spearmen.</p>'),
@@ -90,7 +67,3 @@ def flow():
 <li class="end"><div class="q">It's independent.</div><div class="a"><a href="#conquer">Roll its defence dice.</a> If your army survives, the region is yours, even if another player's marker was there. That makes you enemies.</div></li></ol>'''
 def assault():
     return f'<div class="vs"><div><b>The city</b><p>{die("R")} for each point of value</p><p>+1 {die("R")} always</p><p>+1 {die("R")} if it has a barracks</p><p>+1 {die("R")} if an army shelters there</p></div><i>against</i><div><b>Your army</b><p>{die("G")} or better for each foot battle card</p><p>good going dice of artillery</p><p>top die on your general</p></div></div>'
-def types():
-    P={'Close':'<rect x="7" y="3" width="10" height="18" rx="5"/>','Loose':'<path d="M5 19L18 4l2 2L8 20zM4 15l5 5"  stroke="currentColor" stroke-width="2"/>','Flexible':'<path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="3" fill="none"/>','Skirmish':'<path d="M6 4c10 0 14 4 14 14M4 20L18 6M12 5h7v7" stroke="currentColor" stroke-width="2.400" fill="none"/>','Bow':'<path d="M7 3c12 4 12 14 0 18M7 3v18" stroke="currentColor" stroke-width="2.400" fill="none"/>'}
-    D={'Close':'tight ranks','Loose':'open order','Flexible':'both','Skirmish':'support card','Bow':'shoots in the Volley'}
-    return '<h3>How a unit fights</h3><div class="typ">'+''.join(f'<div><svg viewBox="0 0 24 24" fill="currentColor">{P[k]}</svg><b>{k}</b><span>{D[k]}</span></div>' for k in P)+'</div>'

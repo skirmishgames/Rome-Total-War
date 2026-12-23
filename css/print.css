@@ -24,3 +24,6 @@ table.tr td:first-child br,table.act td:first-child br{display:none}table.tr td:
 .g-card-troop>figure{width:46mm}.g-card-general>figure,.g-card-action>figure{width:40mm}.g-map-features>figure{width:92mm}.guide{margin:2mm 0}
 .ph.p-market,.ph.p-move-terrain,.ph.p-move-road,.ph.p-sea{width:84mm}.ph.p-home-rome,.ph.p-home-greece{width:62mm}.ph.p-home-carthage,.ph.p-home-barbarians{width:80mm}.ph.p-setup{width:124mm}.ph.p-events{width:104mm}
 table.act .ai{width:6.5mm;margin:0 1.5mm 0 0}.g-board-guide>figure{width:140mm;margin:0 auto}
+.ph[class*="p-"]{margin:2mm auto}.p-initiative,.p-agent-move,.p-tax-unrest,.p-supply,.p-intercept,.p-avoid{width:80mm}.p-conquer,.p-assault{width:84mm}.p-sea-battle{width:92mm}.p-diplomacy,.p-pieces,.p-dice,.p-sym-type,.p-sym-fight{width:88mm}.p-army,.p-deploy,.p-cards-rome,.p-cards-carthage,.p-cards-greece,.p-cards-barbarians,.p-cards-mercenaries{width:120mm}.p-special-cards{width:84mm}
+.g-abilities,.g-abilities>ol{display:block;width:auto;padding:0}.g-abilities>figure{display:block;width:100mm;margin:2mm auto}
+.ph.p-intercept{width:64mm}.ph.p-supply{width:60mm}.ph.p-agent-move{width:66mm}.ph.p-sea-battle{width:84mm}.ph.p-conquer,.ph.p-assault{width:74mm}

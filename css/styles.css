@@ -18,3 +18,5 @@ table.act tr:first-child{display:none}table.act tr{display:block;border-bottom:1
 @media(prefers-reduced-motion:reduce){nav{transition:none}}@media print{header,nav,#pn,.wb,[data-noprint]{display:none!important}.js main>section,.ws{display:block!important}}
 .ws .ph,.p-move-terrain,.p-move-road,.p-sea,.p-market{max-width:640px}.zoom{display:block;cursor:zoom-in}
 @media(max-width:620px){.guide{display:block}.guide>ol{margin-top:1em}.g-card-troop>figure,.g-card-general>figure,.g-card-action>figure{max-width:300px;margin:auto}.g-board-guide>ol{columns:1}.ph{margin-left:0;margin-right:0}}
+.p-agent-move,.p-tax-unrest,.p-supply,.p-conquer,.p-avoid,.p-assault,.p-intercept,.p-sea-battle,.p-initiative,.p-special-cards{max-width:640px}.p-dice,.p-diplomacy,.p-pieces,.p-sym-type,.p-sym-fight{max-width:560px}.g-abilities>figure{max-width:640px}
+@media(min-width:621px){.g-board-guide>ol{columns:auto;display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);column-gap:20px}}

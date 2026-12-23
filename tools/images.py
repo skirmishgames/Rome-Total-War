@@ -77,15 +77,26 @@ piece(im,'army',*f(625,368),125);arrow(d,[f(660,335),f(715,308)]);badge(d,*f(688
 piece(im,'navy',*f(758,345),120);arrow(d,[f(735,285),f(690,228)],GRN);badge(d,*f(700,268),1,29,GRN);arrow(d,[f(700,212),f(835,225)]);badge(d,*f(752,214),1,29)
 tag(d,*f(566,436),'Army: 2 of its 3. Navy: 3 of its 4.',30)
 save(im,'sea')
+GR=((150,146,138),(118,114,107),(92,88,82))
+def cyl(d,x,y,r=30):
+    e=r*.36;h=r*1.25
+    d.rectangle((x-r,y-h,x+r,y),fill=GR[1]);d.ellipse((x-r,y-e,x+r,y+e),fill=GR[1],outline=INK,width=3);d.rectangle((x-r+2,y-h,x+r-2,y),fill=GR[1]);d.line((x-r,y-h,x-r,y),fill=INK,width=3);d.line((x+r,y-h,x+r,y),fill=INK,width=3);d.ellipse((x-r,y-h-e,x+r,y-h+e),fill=GR[0],outline=INK,width=3)
+def pyr(d,x,y,r=34):
+    d.polygon([(x-r,y-r*.25),(x-r*.1,y-r*1.7),(x+r*.05,y+r*.1)],fill=GR[0],outline=INK,width=3);d.polygon([(x+r*.05,y+r*.1),(x-r*.1,y-r*1.7),(x+r,y-r*.35)],fill=GR[2],outline=INK,width=3)
+def bar(d,a,b,w=20):
+    g=math.atan2(b[1]-a[1],b[0]-a[0])+math.pi/2;u,v=math.cos(g)*w/2,math.sin(g)*w/2
+    q=[(a[0]-u,a[1]-v),(b[0]-u,b[1]-v),(b[0]+u,b[1]+v),(a[0]+u,a[1]+v)];d.polygon([(x+3,y+8) for x,y in q],fill=GR[2]);d.polygon(q,fill=GR[0],outline=INK,width=3)
+BK=Image.open(U+'/Assets/Components (Setup)/12.2 Barracks.png').convert('RGBA')
+def arch(im,x,y,h=78): sprite(im,BK,x,y-h/2,h)
+def sprite(im,p,x,y,h,edge=0):
+    p=p.resize((round(p.width*h/p.height),round(h)),Image.LANCZOS);im.paste(p,(round(x-p.width/2),round(y-h/2)),p)
+def pcs(n): return Image.open(U+'/Assets/'+n).convert('RGBA')
 # market
 im,d,P=mp(bx(m2,170,170,730,490),1200)
 f=lambda *q:P(*m2(*q))
-def rd(a,b): d.line((a,b),fill=(70,52,34),width=26);d.line((a,b),fill=(190,165,125),width=17)
-A,B,C_,E_=f(355,318),f(470,325),f(470,388),f(600,340)
-rd(A,B);rd(B,C_);rd(A,C_)
-def mk(p,t,c):
-    x,y=p;d.rectangle((x-34,y-6,x+34,y+26),fill=(140,106,60),outline=INK,width=3);d.polygon([(x-44,y-6),(x-32,y-36),(x+32,y-36),(x+44,y-6)],fill=(201,85,61),outline=INK);badge(d,x+46,y+24,t,25,c)
-mk(A,'+1',GRN);mk(B,'+1',GRN);mk(C_,'+1',GRN);mk(E_,'0',RED)
+A,B,C_,E_=f(352,338),f(470,325),f(470,388),f(600,340)
+bar(d,(A[0]+42,A[1]-20),(B[0]-42,B[1]-28));bar(d,(B[0],B[1]+16),(C_[0],C_[1]-58));bar(d,(A[0]+38,A[1]+6),(C_[0]-42,C_[1]-26))
+for p,t,c in((A,'+1',GRN),(B,'+1',GRN),(C_,'+1',GRN),(E_,'0',RED)): cyl(d,*p,32);badge(d,p[0]+46,p[1]+10,t,25,c)
 save(im,'market')
 # home regions
 for k,b in {'rome':bx(m2,140,60,740,650),'greece':bx(m2,715,20,1450,690),'carthage':bx(m3,250,560,1990,1105),'barbarians':bx(m1,130,0,1130,730)}.items(): im,d,P=mp(b,1000);save(im,'home-'+k,q=80)
@@ -155,3 +166,142 @@ s1=[(('cit',),('ita','','vel')),(('lib','','sli'),('leg',)),(('his',),('cav',))]
 lay([(('cit','w'),('ita','','vel')),s1[1],s1[2]],'walk-3',{(0,1):[('W','X'),('W','')],(1,0):[('W','')]})
 lay([(('cit','dead'),('ita','w','vel')),(('lib','w','sli'),('leg','w')),(('his',),('cav','dead'))],'walk-4',{(0,0):[('W','X'),('B','')],(0,1):[('W',''),('W','X')],(1,0):[('W','X'),('W','S')],(1,1):[('Y','X'),('W','')],(2,0):[('G','K'),('W','')],(2,1):[('Y','S')]})
 lay([(None,('ita','w','vel')),(('lib','w','sli'),('leg','dead')),(('his',),None)],'walk-5',{(2,0):[('G','X'),('W','')]},[(985,615),(880,690),(770,760)])
+
+# ---- second set: more examples with real pieces
+FM={k:pcs('Faction Markers/'+v+' - no bg2.png') for k,v in dict(rome='Rome',carthage='Carth',greece='Greece',barbarians='Barb').items()}
+COIN=pcs('Other/Bronze coin1.1.png');SCAN=Image.open(U+'/Assets/Other/RAW - Components - Cropped.jpg').convert('RGB')
+def disc(cx,cy,r):
+    p=SCAN.crop((cx-r,cy-r,cx+r,cy+r)).convert('RGBA');m=Image.new('L',(r*8,r*8),0);ImageDraw.Draw(m).ellipse((8,8,r*8-8,r*8-8),fill=255);p.putalpha(m.resize(p.size,Image.LANCZOS));return p
+UNR=disc(988,2018,71)
+def put_card(c,im,x,y,w,dead=False,rot=0):
+    z=rounded(im.resize((w,round(im.height*w/im.width)),Image.LANCZOS),round(w*.045))
+    if dead: z.putalpha(z.split()[3].point(lambda v:round(v*.45)))
+    c.paste(z,(round(x),round(y)),z)
+    if dead: d=ImageDraw.Draw(c);H=z.height;k=round(w*.08);d.line((x+w*.15,y+H*.18,x+w*.85,y+H*.82),fill=RED,width=k);d.line((x+w*.85,y+H*.18,x+w*.15,y+H*.82),fill=RED,width=k)
+    return z.height
+def canvas(w,h,c=PAPER): i=Image.new('RGB',(w,h),c);return i,ImageDraw.Draw(i)
+def txt(d,x,y,t,s=32,c=INK,a='mm'): d.text((x,y),t,font=font(s),fill=c,anchor=a)
+# the five dice
+D5=[('2AF7F7','Black'),('3BCECC','White'),('94DE3B','Green'),('C67CEF','Yellow'),('9E6E64','Red')]
+import glob
+c,d=canvas(1200,330,(0,0,0))
+for i,(k,n) in enumerate(D5):
+    z=Image.open(glob.glob(U+'/TTS/*'+k+'.png')[0]).convert('RGB');z.thumbnail((205,225),Image.LANCZOS);c.paste(z,(round(20+i*236+(216-z.width)/2),20));txt(d,128+i*236,285,n,36,(255,255,255))
+save(c,'dice')
+# type symbols from the faction board
+b=Image.open(f'{T}/../fbx-1.png').convert('RGB');a1=b.crop((140,56,500,156));a2=b.crop((1909-500,56,1909-140,156));save(a1.resize((1080,300),Image.LANCZOS),'sym-type',q=88);save(a2.resize((1080,300),Image.LANCZOS),'sym-fight',q=88)
+# abilities
+c,d=canvas(1200,560)
+for i,(k,n,t) in enumerate((('9493A8',0,'Republican Legionaries'),('4D59A6',1,'Citizen Spearmen'),('4D59A6',2,'Hispanic Scutarii'))):
+    z=cardi(k,n).crop((6,770,232,1000)).resize((372,379),Image.LANCZOS);z=rounded(z,16);x=16+i*398;c.paste(z,(x,70),z);d.rounded_rectangle((x,70,x+371,448),16,outline=GOLD,width=4);badge(d,x+40,110,i+1,34);txt(d,x+186,36,t,32)
+save(c.crop((0,0,1200,470)),'abilities')
+# initiative
+IN=lambda n:cardi('2E744F',{1:0,3:1,4:2,2:11}[n],802,1088)
+c,d=canvas(1200,560)
+for i,(n,g,r) in enumerate(((3,2,'Total 5'),(4,0,'Total 4'),(2,3,'Total 5, wins'))):
+    x=30+i*390;d.rounded_rectangle((x,10,x+360,550),24,fill=(223,232,207) if i==2 else (240,230,208));put_card(c,IN(n),x+20,35,240)
+    for j in range(g): sprite(c,COIN,x+300,95+j*105,100)
+    txt(d,x+180,460,f'Card {n}, bids {g}',32);txt(d,x+180,508,r,38,GRN if i==2 else INK)
+save(c,'initiative')
+# agent move
+im,d,P=mp((3050,1170,4500,2330),1200)
+piece(im,'agent',*P(4140,2075),130);arrow(d,[P(4060,2010),P(3850,1950)]);badge(d,*P(3960,1978),1,27);arrow(d,[P(3640,1760),P(3520,1530)]);badge(d,*P(3590,1650),1,27)
+for j in(0,1): sprite(im,COIN,P(3480+j*140,0)[0],P(0,1295)[1],88)
+save(im,'agent-move')
+# unrest and tax
+im,d,P=mp((4430,2960,5850,3760),1200)
+for x,y in((5175,3425),(5440,3585),(5550,3585),(5420,3275)): sprite(im,UNR,*P(x,y),82)
+arch(im,*P(5265,3330),84)
+tag(d,*P(4545,3235),'3 gold',34);tag(d,*P(4825,3625),'1 gold',34);tag(d,*P(5630,3550),'0 gold',34,(243,214,208));tag(d,*P(5490,3245),'2 gold',34,(223,232,207))
+save(im,'tax-unrest')
+# supply line
+im,d,P=mp((3380,1640,4980,3090),1100)
+arrow(d,[P(4500,2870),P(4130,2650)],GRN,14);arrow(d,[P(4080,2440),P(4020,2290)],GRN,14);arrow(d,[P(3850,2110),P(3760,1960)],GRN,14)
+sprite(im,FM['rome'],*P(3785,2690),82);sprite(im,FM['rome'],*P(3660,2250),82)
+piece(im,'army',*P(3960,1935),130);tag(d,*P(4470,3010),'Home region',30)
+save(im,'supply')
+# the buildings
+c,d=canvas(1200,300)
+for i,n in enumerate(('Market','Barracks','Road','Ancient Wonder')):
+    x=150+i*300
+    if i==0: cyl(d,x,165,62)
+    if i==1: arch(c,x,205,150)
+    if i==2: bar(d,(x-95,165),(x+95,95),40)
+    if i==3: pyr(d,x,195,85)
+    txt(d,x,255,n,38)
+save(c,'pieces')
+# army
+c,d=canvas(1200,560)
+G=[('General',1,[('9493A8',7)],0),('Battle cards',0,[('9493A8',0),('9493A8',1),('9493A8',3),('9493A8',5)],0),('Skirmisher',0,[('9493A8',6)],0),('Artillery',0,[('9493A8',40)],0)]
+x=14
+for n,_,L,_ in G:
+    w=190+(len(L)-1)*90;d.rounded_rectangle((x,8,x+w+14,345),20,fill=(223,232,207) if len(L)>1 else (240,230,208));txt(d,x+w/2+7,40,n,30)
+    for j,q in enumerate(L): put_card(c,cardi(*q),x+7+j*90,72,190)
+    x+=w+22
+save(c.crop((0,0,x+4,353)),'army')
+# conquest
+im,d0,P=mp((3380,2140,4980,3090),1000)
+piece(im,'army',*P(4700,2850),130);arrow(d0,[P(4600,2760),P(4180,2560)])
+c,d=canvas(1000,1190);c.paste(im,(0,0));y=im.height+20
+txt(d,30,y+42,'The region rolls:',36,a='lm')
+for j,f in enumerate('XS'): dief(d,330+j*90,y+8,'G',f,70)
+txt(d,540,y+26,'X: half a card, so nobody',30,a='lm');txt(d,540,y+62,'S: one skirmisher is lost',30,a='lm')
+for j,(q,z) in enumerate(((('9493A8',0),0),(('9493A8',1),0),(('9493A8',3),0),(('9493A8',6),1))): put_card(c,cardi(*q),18+j*245,y+110,230,z)
+save(c.crop((0,0,1000,y+110+322)),'conquer')
+# avoiding
+c,d=canvas(1000,560)
+for x,q,f,col,t,t2 in((20,('9493A8',7),'S','Y','Rome wants to fight','Rolls S'),(520,('4D59A6',13),'X','G','Carthage wants to avoid','Rolls X, and gets away')):
+    d.rounded_rectangle((x,8,x+460,550),22,fill=(240,230,208) if x<100 else (223,232,207));txt(d,x+230,42,t,34);put_card(c,cardi(*q),x+30,78,275);dief(d,x+335,180,col,f,96);txt(d,x+230,505,t2,34,INK if x<100 else GRN)
+save(c,'avoid')
+# battle line, face down
+c,d=canvas(1500,720)
+cb=lambda n,w:back(n,w)
+for i in range(6):
+    x=10+i*248;r=i<2;d.rounded_rectangle((x,0,x+238,720),22,fill=(217,205,184) if r else (223,232,207));txt(d,x+119,28,f'{i+1}'+(' ROUGH' if r else ''),32,(106,93,76))
+    if i<5:
+        if i in(1,3): z=cb('Cardback - Carthage.png',185);c.paste(z,(x+10,52),z)
+        z=cb('Cardback - Carthage.png',185);c.paste(z,(x+27,78),z)
+    else: txt(d,x+119,190,'nobody',30,(106,93,76));txt(d,x+119,226,'opposite',30,(106,93,76))
+    if i in(0,2): z=cb('Cardback - Rome 1.png',185);c.paste(z,(x+43,440),z)
+    z=cb('Cardback - Rome 1.png',185);c.paste(z,(x+27,412),z)
+save(c,'deploy',1400)
+# assault
+c,d=canvas(1000,920);z=sheet('A73750').crop((7500,2570,8130,2890)).resize((394,200),Image.LANCZOS);c.paste(z,(20,20))
+txt(d,440,45,'The city: value 2, no barracks',34,a='lm')
+for j,f in enumerate('XXS'): dief(d,440+j*100,80,'R',f,80)
+txt(d,440,195,'Half + half = 1 damage',34,RED,'lm')
+for j,(q,f) in enumerate(((('9493A8',7),'S'),(('9493A8',0),'K'),(('9493A8',1),'X'),(('9493A8',2),''))): h=put_card(c,cardi(*q),18+j*245,250,230,j==3);dief(d,18+j*245+75,580,'Y',f,80)
+txt(d,500,700,'Your army: 1 + half = 1.5 damage. The city falls.',36,GRN)
+txt(d,500,750,"The city's two X results still cost you one battle card.",32)
+save(c.crop((0,0,1000,785)),'assault')
+# interception
+im,d,P=mp((5150,2420,6450,3560),1000)
+NV={'g':pcs('Pieces/Piece, Navy - crop, purple.png')}
+piece(im,'army',*P(5390,2790),105);piece(im,'navy',*P(5500,2850),120);arrow(d,[P(5600,2760),P(5800,2650)]);badge(d,*P(5690,2700),1,28)
+sprite(im,NV['g'],*P(5830,3400),125);arrow(d,[P(5760,3300),P(5580,3000)],(91,63,134));badge(d,*P(5665,3150),2,28,(91,63,134))
+save(im,'intercept')
+# sea battle
+SHIP=SCAN.rotate(9.5,center=(1590,1520),resample=Image.BICUBIC).crop((1457,1412,1673,1707))
+c,d=canvas(1000,486)
+for y,t,n,F in((0,'Rome',3,'KX '),(240,'Greece',2,'X ')):
+    d.rounded_rectangle((8,y+8,992,y+236),20,fill=(240,230,208) if y==0 else (228,220,236));sprite(c,FM[t.lower()],85,y+95,110);txt(d,85,y+180,t,34)
+    for j in range(n):
+        x=170+j*205;put_card(c,SHIP,x,y+24,143,y>0 and j==1);dief(d,x+148,y+95,'G',F[j].strip(),50)
+    txt(d,792,y+(100 if y==0 else 60),'1 + half' if y==0 else 'Half',34,a='lm');txt(d,792,y+(145 if y==0 else 100),'= 1.5 damage' if y==0 else 'damage',32,a='lm')
+txt(d,792,388,'Loses 1 ship',34,RED,'lm');txt(d,792,430,'and retreats',34,RED,'lm')
+save(c,'sea-battle')
+# faction line-ups
+def strip(n,L):
+    c,d=canvas(1200,408)
+    for j,q in enumerate(L): put_card(c,cardi(*q),8+j*298,6,290)
+    save(c,n)
+strip('cards-rome',[('9493A8',7),('9493A8',0),('9493A8',3),('9493A8',5)]);strip('cards-carthage',[('4D59A6',6),('4D59A6',1),('4D59A6',35),('4D59A6',5)])
+strip('cards-greece',[('EA42F1',7),('EA42F1',0),('EA42F1',30),('EA42F1',4)]);strip('cards-barbarians',[('79A620',6),('79A620',20),('79A620',3),('79A620',4)])
+strip('cards-mercenaries',[('F1E81E',9),('F1E81E',16),('F1E81E',26),('F1E81E',33)])
+c,d=canvas(900,402)
+for j,n in enumerate((53,52,51)): put_card(c,cardi('F1E81E',n),6+j*298,4,290)
+save(c,'special-cards')
+# diplomacy
+b=Image.open(f'{T}/../fbx-1.png').convert('RGB').crop((130,225,828,440)).resize((1200,370),Image.LANCZOS)
+for k,x in(('greece',420),('carthage',735),('barbarians',1025)): sprite(b,FM[k],x,235,150)
+save(b,'diplomacy')

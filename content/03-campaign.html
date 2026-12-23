@@ -1,7 +1,7 @@
 <section id="campaign" data-t="4. Campaign" data-g="The round" data-i="standard">
 <h1>4. Campaign</h1><p class="lead">In turn order, each player moves all their armies and navies. This is where regions change hands.</p>
 <h2>Your army</h2>
-{{svg army}}
+{{svg army}}{{img army|A Roman army with its general, four battle cards, one skirmisher card and one artillery card.}}
 <p>You can have 4 armies. Keep the cards secret. On your turn you may ask how many troop cards an army has, and how many are mercenaries.</p>
 <p>An army with 0 or 1 battle cards left after any action, event, conquest, assault or battle is destroyed, along with its general and support cards.</p>
 <h2>Placing an army</h2>
@@ -23,11 +23,13 @@
 <p>A region with no barracks that isn't a home region doesn't need an assault. Roll its defence dice and take the losses. If your army survives, place your marker. The army can keep moving.</p>
 <table><tr><th>Region value</th><th>Defence dice</th></tr><tr><td>1</td><td>{{die G}}{{die G}}</td></tr><tr><td>2</td><td>{{die Y}}{{die Y}}</td></tr><tr><td>3</td><td>{{die R}}{{die R}}</td></tr><tr><td>Dice printed on the map (mercenary regions and Casurgis)</td><td>Those dice instead</td></tr></table>
 <table><tr><th>Face</th><th>Your loss</th></tr><tr><td>{{face G K}}</td><td>One battle card, your choice</td></tr><tr><td>{{face G X}}</td><td>Half a battle card. Two make a whole one. A single one left over heals.</td></tr><tr><td>{{face G S}}</td><td>One skirmisher or artillery card, if you have any</td></tr></table>
+{{img conquer|A Roman army conquers Genua. The region is worth 1, so it rolls two green dice. The Velites are lost, and Rome places its marker.}}
 <p>If a mercenary region rolls all blanks, its people join you willingly: take one of its non-veteran cards for free, if the army has room.</p>
 <p class="small">Memphis (Nubians) counts as an ordinary region worth 1. The core game has no cards for it. Scallabis recruits the mercenaries called Hispanic.</p>
 <p>{{new}} <b>Expansion:</b> gain 1 VP the first time you control 5 regions outside your home, and 1 more the first time you control 10. You keep these points if you lose the regions later.</p>
 <h2 id="meet">Meeting an army</h2>
 <ol class="steps"><li><b>Sides.</b> Everyone with an army there says which side they are on. If you attack someone, you are now enemies.</li><li><b>Fight or avoid?</b> The army that entered says first, then the defender. If both want to fight, go to <a href="#battle">the battle</a>. If neither wants to, the army that entered leaves.</li><li><b>Avoiding.</b> Both sides reveal generals, play any events, and roll the <b>top die</b> on the general's card. An army with no general rolls {{die B}}. Rank the results {{face G K}} then {{face G X}} then {{face G S}} then blank. The avoiding side needs the <b>better</b> result. If it fails, it must fight.</li><li><b>Slipping away.</b> An army that avoids moves to a neighbouring region or its own navy. A defender can't go where the attacker came from. If there is nowhere to go, the army is destroyed. The attacker can chase it with any movement left.</li></ol>
+{{img avoid|Each side rolls the top die on its general's card. An X beats an S, so Carthage slips away.}}
 <h3 id="shelter">Sheltering behind walls {{new}}</h3>
 <p>If your army is in a region you control that has a garrison and walls, it can refuse battle without rolling. The attacker must then assault, besiege or leave. In an assault, a sheltering army adds one more city die of the same colour. If the city falls, the army has to fight a battle at once. It can't avoid it.</p>
 <h2 id="after">After a battle</h2>
@@ -40,7 +42,7 @@
 <h2><i>1</i> Deploy, face down</h2>
 <p>Count the trees and mountains in the region. That many positions, starting from position 1, are <b>rough</b>. Mark them. Special Events and Battlefield Experts change the number now.</p>
 <p>Both players secretly place one battle card in each position, starting at 1 and leaving no gaps. Tuck each support card behind one of your battle cards, with at most one skirmisher and one artillery card behind each.</p>
-{{svg deploy}}
+{{img deploy|Two trees or mountains in the region, so positions 1 and 2 are rough. Carthage defends with 5 battle cards and Rome attacks with 6. The cards peeking out are supports.}}
 <h2><i>2</i> Reveal and manoeuvre</h2>
 <p>Turn everything face up. Each player may <b>swap two of their own positions</b>. Supports move with their battle card. The better general gets <b>one extra swap for each star of difference</b>.</p>
 <p>The general with fewer stars makes all their swaps first. On equal stars, the attacker goes first. An army without a general counts as 0 stars.</p>
@@ -79,6 +81,7 @@
 <li><b>Your army rolls</b> for each foot battle card, plus the good going dice of your artillery, plus the top die on your general's card. {{new}} Each foot battle card rolls {{die G}}, or its own best good going die if that's stronger. Against walls, make each of those foot dice one step weaker.</li>
 <li><b>Compare damage.</b> A Skull is 1 and an X is a half. You win if you did <b>more</b> than the city. On a tie, the side with more S results wins. Still tied, you failed.</li>
 <li><b>Take losses</b> from the city's dice, win or lose, using the same table as <a href="#conquer">conquering</a>. If your army doesn't survive, the city holds.</li></ol>
+{{img assault|Rome assaults Byzantium, which has no walls. The city rolls 3 dice: 2 for its value and 1 more. Each Legionary rolls its yellow die, and Scipio adds his top die.}}
 <p>If you win, place your marker, or remove the enemy's if it's your own home region. Taking a rival's home region earns <b>1 VP plus its value</b>. If you fail, you can assault again at once, leave, or besiege.</p>
 <p>Horse, chariots and elephants don't roll in an assault, but they can take losses.</p>
 <table><tr><th>For example</th><th>Printed die</th><th>No walls</th><th>Walls</th></tr><tr><td>Italian Infantry</td><td>{{die W}}</td><td>{{die G}}</td><td>{{die W}}</td></tr><tr><td>Phalangites</td><td>{{die G}}</td><td>{{die G}}</td><td>{{die W}}</td></tr><tr><td>Republican Legionaries</td><td>{{die Y}}</td><td>{{die Y}}</td><td>{{die G}}</td></tr><tr><td>Praetorians</td><td>{{die R}}</td><td>{{die R}}</td><td>{{die Y}}</td></tr></table>
@@ -92,10 +95,12 @@
 <ul><li>You can have 2 navies of 1 to 5 ship cards. Place one in a home port you control before its first move.</li><li>A navy has <b>4 movement</b>. Each sea area costs 1. Moving in or out of a port you control is free. You can also use a friend's or ally's port if no enemy navy is there.</li><li>Two of your navies can't end your turn in the same sea area. Ports can hold any number.</li><li>A navy in port can't intercept and can't be attacked. If the port's region is captured, enemy navies there are pushed out to sea. If two factions sharing a port become enemies, the region's owner decides who leaves.</li></ul>
 <h2>Interception</h2>
 <p>When you move a navy into a sea area, or an army boards or lands away from a port, another player with a navy in a <b>neighbouring</b> sea area can intercept. They move one navy in, you become enemies, and you fight. If several want to, turn order decides who goes first.</p>
+{{img intercept|1. A Roman navy lands an army near Deliminium, away from a port. 2. A Greek navy in the neighbouring sea can intercept before the army gets ashore.}}
 <p>Nobody can intercept a navy that is entering or leaving a port, retreating, or intercepting.</p>
 <h2>Sea battles</h2>
 <p>Enemy navies in the same sea area must fight. Nobody can avoid it.</p>
 <ol class="steps"><li>Both sides roll one die for each ship card, all at once. Your best naval development sets the colour. Rome, Carthage and Greece start with {{die G}}.</li><li>Each {{face G K}} destroys an enemy ship and each {{face G X}} is half a ship.</li><li>If you have Marines, two {{face G S}} together capture an enemy ship instead.</li><li>If ships were carrying troops, each enemy S not used by Marines destroys one random troop card. Each ship lost also takes its share of the troops, rounded up. The general dies only if every troop card does.</li></ol>
+{{img sea-battle|Rome's Skull sinks a Greek ship. Each side's X is only half a ship, and heals after the battle.}}
 <p>The side that did more damage wins. Half a ship counts as a half and a capture counts as 1. On a tie, the defender wins. If both navies are gone, nobody does. The loser retreats up to 2 sea areas and may enter a port it controls. It has to avoid seas with hostile navies, or fight its way through. Then heal all half damage. Sinking a whole navy of 2 or more ships earns <b>1 VP</b>.</p>
 <p>If the moving navy wins, it can go on. First settle any other enemies in the area, one at a time in turn order.</p>
 </section>
